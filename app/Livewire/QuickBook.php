@@ -62,6 +62,11 @@ class QuickBook extends Component
 
     public function book()
     {
+        // Only administrators may book on behalf of other users.
+        if (! auth()->user()->isAdmin()) {
+            $this->user_id = auth()->id();
+        }
+
         $validated = $this->withValidator(function (Validator $validator) {
             $validator->after(function (Validator $validator) {
                 if ($validator->errors()->any()) {
